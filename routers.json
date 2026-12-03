@@ -1,11 +1,20 @@
 {
-  "version": 1,
-  "whatsappNumber": "+8801774581701",
-  "serialHashes": [
-    "24150cab26113672da05812aecc509a78c381cc74008b9e475ee7266ed807c13"
-  ],
-  "serials": [],
-  "prefixes": [],
-  "blockedHashes": [],
-  "blockedSerials": []
+    "version":  2,
+    "whatsappNumber":  "+8801774581701",
+    "serialHashes":  [
+                         "24150cab26113672da05812aecc509a78c381cc74008b9e475ee7266ed807c13",
+                         "b2480f728f8833ec96d944ab0b72a6d0a1b774852b08e1c3f132bf01da6aaac3"
+                     ],
+    "serials":  [
+
+                ],
+    "prefixes":  [
+
+                 ],
+    "blockedHashes":  [
+
+                      ],
+    "blockedSerials":  [
+
+                       ]
 }
