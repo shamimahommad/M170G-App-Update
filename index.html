@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>M170G Admin Login</title>
+  <style>
+    :root {
+      --bg-top: #070b14;
+      --bg-bot: #0d1425;
+      --card-top: #16233b;
+      --card-bot: #10192b;
+      --card-stroke: #2a3e63;
+      --well: #080e1b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --blue: #38bdf8;
+      --teal: #2dd4bf;
+      --teal-bg: rgba(45, 212, 191, 0.13);
+      --red: #fb7185;
+      --red-bg: rgba(251, 113, 133, 0.14);
+      --indigo: #818cf8;
+      --shadow: 0 22px 48px rgba(2, 6, 23, 0.72);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 14% 12%, rgba(56, 189, 248, 0.17), transparent 36%),
+        radial-gradient(circle at 86% 18%, rgba(139, 92, 246, 0.16), transparent 34%),
+        radial-gradient(circle at 22% 88%, rgba(45, 212, 191, 0.13), transparent 36%),
+        linear-gradient(180deg, var(--bg-top), var(--bg-bot));
+      background-attachment: fixed;
+    }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 12.5px; }
+
+    /* Centered 1st-page Login Shell */
+    .login-shell {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 410px;
+      background: linear-gradient(180deg, var(--card-top), var(--card-bot));
+      border: 1px solid var(--card-stroke);
+      border-top-color: rgba(96, 165, 250, 0.45);
+      border-bottom: 3px solid #050811;
+      border-radius: 22px;
+      padding: 28px 24px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .brand-badge {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 14px;
+      border-radius: 17px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #fff;
+      background: linear-gradient(135deg, #2563eb, #0d9488);
+      border: 1px solid rgba(147, 197, 253, 0.5);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
+    }
+
+    .login-header h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+
+    .login-header p {
+      margin: 5px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand .brand-badge {
+      width: 44px;
+      height: 44px;
+      margin: 0;
+      border-radius: 13px;
+      font-size: 14px;
+    }
+
+    .brand h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-3d {
+      background: linear-gradient(180deg, var(--card-top), var(--card-bot));
+      border: 1px solid var(--card-stroke);
+      border-bottom: 3px solid #050811;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .pill-switch {
+      display: inline-flex;
+      background: var(--well);
+      border: 1px solid #1e2e4a;
+      border-radius: 12px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .pill-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-switch button.active {
+      background: #1a355e;
+      color: var(--blue);
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+    }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 12px 0 6px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="search"],
+    textarea {
+      width: 100%;
+      background: var(--well);
+      color: var(--text);
+      border: 1px solid #223456;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+
+    textarea {
+      min-height: 115px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid rgba(147, 197, 253, 0.38);
+      border-bottom: 3px solid #0e245c;
+      background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s;
+    }
+
+    .btn:active { transform: translateY(1px) scale(0.985); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-teal {
+      background: linear-gradient(180deg, #14b8a6, #0f766e);
+      border-color: rgba(94, 234, 212, 0.38);
+      border-bottom-color: #084c46;
+    }
+
+    .btn-outline {
+      background: var(--well);
+      color: var(--text);
+      border: 1px solid #2a3e63;
+      border-bottom: 2px solid #050811;
+    }
+
+    .btn-red {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      border-bottom: 2px solid #3d121a;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
+    .link-btn {
+      border: 0;
+      background: transparent;
+      color: var(--blue);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+    .link-btn:hover { text-decoration: underline; }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 780px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .kpi { padding: 14px 16px; }
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .kpi-val {
+      margin-top: 6px;
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+    .status-banner {
+      display: none;
+      margin: 12px 0 0;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .status-banner.show { display: block; }
+    .status-banner.ok {
+      background: var(--teal-bg);
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      color: var(--teal);
+    }
+    .status-banner.err {
+      background: var(--red-bg);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      color: #fda4af;
+    }
+
+    .row-flex {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .table-wrap {
+      margin-top: 12px;
+      overflow-x: auto;
+      border: 1px solid #1e2e4a;
+      border-radius: 14px;
+      background: var(--well);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 650px;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid rgba(36, 55, 88, 0.55);
+      font-size: 13px;
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      background: rgba(17, 27, 46, 0.75);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .tag-ok { background: var(--teal-bg); color: var(--teal); border: 1px solid rgba(45, 212, 191, 0.35); }
+    .tag-bad { background: var(--red-bg); color: var(--red); border: 1px solid rgba(251, 113, 133, 0.35); }
+
+    .guide-box {
+      margin-top: 14px;
+      padding: 11px 13px;
+      background: rgba(15, 34, 58, 0.55);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 12px;
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    .guide-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--blue);
+    }
+    .guide-box ol {
+      margin: 8px 0 0 18px;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1ST PAGE: CLEAN LOGIN ONLY UI -->
+  <main id="viewAuth" class="login-shell">
+    <div class="auth-card">
+      <div class="login-header">
+        <div class="brand-badge">M170G</div>
+        <h1>Admin Login</h1>
+        <p>Router Serial Management Portal</p>
+      </div>
+
+      <div id="authLoading" class="muted" style="text-align:center;padding:12px 0">Loading login...</div>
+
+      <!-- Mode A: Universal Cloud Email + Password Login (works on any PC / phone / browser) -->
+      <div id="boxCloudLogin" class="hidden">
+        <form id="frmLogin" autocomplete="on">
+          <label for="inpLoginEmail">Email</label>
+          <input id="inpLoginEmail" name="username" type="email" autocomplete="username" placeholder="Enter your email" required />
+
+          <label for="inpLoginPass">Password</label>
+          <input id="inpLoginPass" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+
+          <div id="authMsgLogin" class="status-banner"></div>
+
+          <button id="btnLogin" class="btn" style="width:100%;margin-top:18px" type="submit">Log In</button>
+        </form>
+
+        <div style="text-align:center;margin-top:14px">
+          <button id="btnShowSetup" class="link-btn" type="button">Admin Token Setup</button>
+        </div>
+      </div>
+
+      <!-- Mode B: Initial Cloud Setup / Token Rotation -->
+      <div id="boxSetup" class="hidden">
+        <div id="wrapMigrateLocal" class="guide-box hidden" style="margin-top:0;margin-bottom:14px">
+          <div style="font-weight:700;color:var(--teal);margin-bottom:6px">Saved Browser Vault Detected</div>
+          <div class="muted" style="margin-bottom:8px">Unlock the current browser vault to publish your universal Email + Password login without entering a new token.</div>
+          <label for="inpMigratePin" style="margin-top:6px">Current Browser Password</label>
+          <input id="inpMigratePin" type="password" autocomplete="off" placeholder="Enter current browser password" />
+        </div>
+
+        <div id="wrapManualToken">
+          <label for="inpToken">GitHub Access Token</label>
+          <input id="inpToken" type="password" autocomplete="off" placeholder="github_pat_..." />
+        </div>
+
+        <label for="inpSetupEmail">Login Email</label>
+        <input id="inpSetupEmail" type="email" autocomplete="username" placeholder="admin@example.com" />
+
+        <label for="inpSetupPass">Login Password (min 8 characters)</label>
+        <input id="inpSetupPass" type="password" autocomplete="new-password" placeholder="Create strong password" />
+
+        <div id="authMsgSetup" class="status-banner"></div>
+
+        <button id="btnConnect" class="btn" style="width:100%;margin-top:18px" type="button">Publish Cloud Login &amp; Sign In</button>
+
+        <div id="wrapBackCloud" class="hidden" style="text-align:center;margin-top:12px">
+          <button id="btnBackCloud" class="link-btn" type="button">Back to Email Login</button>
+        </div>
+
+        <details class="guide-box">
+          <summary>Advanced Settings &amp; Token Help</summary>
+          <div style="margin-top:8px">
+            <label for="inpOwner">GitHub Owner</label>
+            <input id="inpOwner" type="text" value="shamimahommad" />
+
+            <label for="inpPublicRepo">Public Update Repo</label>
+            <input id="inpPublicRepo" type="text" value="M170G-App-Update" />
+
+            <label for="inpPrivateRepo">Private Registry Repo</label>
+            <input id="inpPrivateRepo" type="text" value="M170G-Router-App" />
+
+            <ol style="margin-top:10px">
+              <li>Open GitHub <strong>Settings → Developer settings → Fine-grained tokens</strong>.</li>
+              <li>Select only <code>M170G-App-Update</code> and <code>M170G-Router-App</code>.</li>
+              <li>Grant <strong>Contents: Read and write</strong>, generate, and publish above.</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <!-- DASHBOARD VIEW (SHOWN AFTER LOGIN) -->
+  <section id="viewDash" class="container hidden">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">M170G</div>
+        <div>
+          <h2>M170G Serial Admin</h2>
+          <p>GitHub-backed Router Allowlist Control</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btnRefresh" class="btn btn-outline btn-sm" type="button">Refresh</button>
+        <button id="btnLock" class="btn btn-red btn-sm" type="button">Logout</button>
+      </div>
+    </header>
+
+    <div class="grid-4">
+      <div class="card-3d kpi">
+        <div class="kpi-label">Total Routers</div>
+        <div id="kpiTotal" class="kpi-val" style="color:var(--blue)">0</div>
+      </div>
+      <div class="card-3d kpi">
+        <div class="kpi-label">Allowed</div>
+        <div id="kpiAllowed" class="kpi-val" style="color:var(--teal)">0</div>
+      </div>
+      <div class="card-3d kpi">
+        <div class="kpi-label">Blocked</div>
+        <div id="kpiBlocked" class="kpi-val" style="color:var(--red)">0</div>
+      </div>
+      <div class="card-3d kpi">
+        <div class="kpi-label">List Version</div>
+        <div id="kpiVersion" class="kpi-val mono" style="color:var(--indigo)">v1</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:16px">
+      <!-- Import Card -->
+      <div class="card-3d">
+        <h2 style="margin:0 0 4px;font-size:16.5px;color:var(--blue)">Import Serials (Single / Bulk)</h2>
+        <p class="muted" style="margin:0 0 10px">Paste 1 or more Device IDs separated by line breaks or commas, or upload a .txt / .csv file.</p>
+
+        <label for="inpBatchNote">Customer / Batch Note (optional)</label>
+        <input id="inpBatchNote" type="text" placeholder="e.g. December Batch / Client Name" />
+
+        <label for="inpSerials">Router Serials (Device ID)</label>
+        <textarea id="inpSerials" class="mono" placeholder="ZNXT00000001&#10;ZNXT00000002&#10;ZNXT00000003"></textarea>
+
+        <div class="row-flex" style="margin-top:10px;justify-content:space-between">
+          <div class="row-flex">
+            <input id="inpFile" type="file" accept=".txt,.csv" class="hidden" />
+            <button id="btnPickFile" class="btn btn-outline btn-sm" type="button">Upload .txt / .csv</button>
+            <span id="parseHint" class="muted">0 serial(s)</span>
+          </div>
+          <button id="btnImport" class="btn btn-teal" type="button">Import &amp; Sync</button>
+        </div>
+        <div id="dashMsg" class="status-banner"></div>
+      </div>
+
+      <!-- Settings & Backup Card -->
+      <div class="card-3d">
+        <h2 style="margin:0 0 4px;font-size:16.5px;color:var(--teal)">Support &amp; Backup</h2>
+        <p class="muted" style="margin:0 0 10px">WhatsApp support number shown for unauthorized routers and registry backups.</p>
+
+        <label for="inpWa">WhatsApp Number</label>
+        <div class="row-flex">
+          <input id="inpWa" class="mono" type="text" value="+8801774581701" style="flex:1" />
+          <button id="btnSaveWa" class="btn btn-sm" type="button">Save Number</button>
+        </div>
+
+        <div class="guide-box" style="margin-top:14px">
+          <div style="font-weight:700;color:var(--text)">Connected Repositories</div>
+          <div id="syncMeta" class="mono muted" style="margin-top:4px">-</div>
+        </div>
+
+        <div class="row-flex" style="margin-top:14px">
+          <button id="btnExportCsv" class="btn btn-outline btn-sm" type="button">Export CSV</button>
+          <button id="btnExportJson" class="btn btn-outline btn-sm" type="button">Backup JSON</button>
+        </div>
+
+        <details class="guide-box" style="margin-top:14px">
+          <summary>Change Login Email / Password</summary>
+          <div style="margin-top:8px">
+            <label for="inpChangeEmail">New Login Email</label>
+            <input id="inpChangeEmail" type="email" autocomplete="off" placeholder="Enter login email" />
+
+            <label for="inpChangePass">New Login Password (min 8 characters)</label>
+            <input id="inpChangePass" type="password" autocomplete="new-password" placeholder="Enter new password" />
+
+            <div id="credMsg" class="status-banner"></div>
+            <button id="btnSaveCreds" class="btn btn-sm btn-teal" style="margin-top:12px" type="button">Update Cloud Login</button>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- Registry Table Card -->
+    <div class="card-3d">
+      <div class="row-flex" style="justify-content:space-between">
+        <div>
+          <h2 style="margin:0;font-size:16.5px">All Router Serials</h2>
+          <p id="listCountDesc" class="muted" style="margin:3px 0 0"></p>
+        </div>
+        <div class="row-flex">
+          <div class="pill-switch" id="filterGroup">
+            <button type="button" class="active" data-filter="all">All</button>
+            <button type="button" data-filter="allowed">Allowed</button>
+            <button type="button" data-filter="blocked">Blocked</button>
+          </div>
+          <input id="inpSearch" type="search" style="width:220px" placeholder="Search serial or note..." />
+        </div>
+      </div>
+
+      <div id="orphanWarn" class="status-banner err" style="margin-top:12px"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Serial / Device ID</th>
+              <th>Status</th>
+              <th>Note</th>
+              <th>SHA-256 Hash</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tblBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (() => {
+      const LEGACY_VAULT_KEY = "m170g_admin_vault_v1";
+      const CLOUD_VAULT_FILE = "vault.enc.json";
+      const CLOUD_KDF_ITERS = 600000;
+
+      let session = null; // { owner, publicRepo, privateRepo, token, email }
+      let cloudVaultObj = null;
+      let state = {
+        publicCfg: { version: 1, whatsappNumber: "+8801774581701", serialHashes: [], blockedHashes: [] },
+        publicSha: null,
+        registry: { version: 1, whatsappNumber: "+8801774581701", updatedAt: "", routers: [] },
+        registrySha: null,
+        privateRoutersSha: null,
+        filter: "all"
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function showBanner(id, msg, ok = true) {
+        const el = $(id);
+        el.textContent = msg;
+        el.className = "status-banner show " + (ok ? "ok" : "err");
+      }
+
+      function hideBanner(id) {
+        $(id).className = "status-banner";
+      }
+
+      function b64EncodeUtf8(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
+      }
+
+      function b64DecodeUtf8(b64) {
+        const bin = atob(b64.replace(/\s+/g, ""));
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
+
+      function bufToB64(buf) {
+        const bytes = new Uint8Array(buf);
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
+      }
+
+      function b64ToBuf(b64) {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes;
+      }
+
+      function normEmail(email) {
+        return String(email || "").trim().toLowerCase();
+      }
+
+      async function deriveLegacyKey(pin, salt) {
+        const baseKey = await crypto.subtle.importKey(
+          "raw",
+          new TextEncoder().encode(pin),
+          "PBKDF2",
+          false,
+          ["deriveKey"]
+        );
+        return crypto.subtle.deriveKey(
+          { name: "PBKDF2", salt, iterations: 100000, hash: "SHA-256" },
+          baseKey,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["decrypt"]
+        );
+      }
+
+      async function decryptLegacyVault(vault, pin) {
+        const key = await deriveLegacyKey(pin, b64ToBuf(vault.salt));
+        const pt = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: b64ToBuf(vault.iv) },
+          key,
+          b64ToBuf(vault.ct)
+        );
+        return JSON.parse(new TextDecoder().decode(pt));
+      }
+
+      async function deriveCloudKey(email, password, salt, iterations = CLOUD_KDF_ITERS) {
+        const secret = `${normEmail(email)}\n::m170g-v2::\n${password}`;
+        const baseKey = await crypto.subtle.importKey(
+          "raw",
+          new TextEncoder().encode(secret),
+          "PBKDF2",
+          false,
+          ["deriveKey"]
+        );
+        return crypto.subtle.deriveKey(
+          { name: "PBKDF2", salt, iterations, hash: "SHA-256" },
+          baseKey,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["encrypt", "decrypt"]
+        );
+      }
+
+      async function encryptCloudVault(payloadObj, email, password) {
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const key = await deriveCloudKey(email, password, salt, CLOUD_KDF_ITERS);
+        const ct = await crypto.subtle.encrypt(
+          { name: "AES-GCM", iv },
+          key,
+          new TextEncoder().encode(JSON.stringify({ ...payloadObj, email: normEmail(email), updatedAt: new Date().toISOString() }))
+        );
+        return {
+          v: 2,
+          kdf: "PBKDF2-SHA256",
+          iter: CLOUD_KDF_ITERS,
+          alg: "AES-GCM-256",
+          salt: bufToB64(salt),
+          iv: bufToB64(iv),
+          ct: bufToB64(ct)
+        };
+      }
+
+      async function decryptCloudVault(vault, email, password) {
+        const iters = Number(vault.iter) || CLOUD_KDF_ITERS;
+        const key = await deriveCloudKey(email, password, b64ToBuf(vault.salt), iters);
+        const pt = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: b64ToBuf(vault.iv) },
+          key,
+          b64ToBuf(vault.ct)
+        );
+        return JSON.parse(new TextDecoder().decode(pt));
+      }
+
+      async function sha256Hex(normalizedSerial) {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(normalizedSerial));
+        return Array.from(new Uint8Array(buf))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
+
+      function parseSerialInput(raw) {
+        const tokens = raw.split(/[\r\n,;\t\s]+/).map((s) => s.trim().toUpperCase()).filter(Boolean);
+        const unique = [];
+        const seen = new Set();
+        for (const t of tokens) {
+          const clean = t.replace(/[^A-Z0-9_-]/g, "");
+          if (clean.length >= 4 && !seen.has(clean)) {
+            seen.add(clean);
+            unique.push(clean);
+          }
+        }
+        return unique;
+      }
+
+      function updateParseHint() {
+        const list = parseSerialInput($("inpSerials").value);
+        $("parseHint").textContent = `${list.length} serial(s)`;
+      }
+
+      async function ghRequest(path, opts = {}) {
+        const res = await fetch(`https://api.github.com${path}`, {
+          ...opts,
+          headers: {
+            "Accept": "application/vnd.github+json",
+            "Authorization": `Bearer ${session.token}`,
+            "X-GitHub-Api-Version": "2022-11-28",
+            ...(opts.headers || {})
+          }
+        });
+        if (!res.ok) {
+          let errMsg = `GitHub HTTP ${res.status}`;
+          try {
+            const j = await res.json();
+            if (j && j.message) errMsg = `${res.status}: ${j.message}`;
+          } catch (_) {}
+          const e = new Error(errMsg);
+          e.status = res.status;
+          throw e;
+        }
+        return res.json();
+      }
+
+      async function getRepoFile(repo, filePath, branch = "main") {
+        try {
+          const data = await ghRequest(`/repos/${encodeURIComponent(session.owner)}/${encodeURIComponent(repo)}/contents/${filePath}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`);
+          const text = b64DecodeUtf8(data.content);
+          return { json: JSON.parse(text), sha: data.sha };
+        } catch (e) {
+          if (e.status === 404) return { json: null, sha: null };
+          throw e;
+        }
+      }
+
+      async function putRepoFile(repo, filePath, obj, sha, message, branch = "main") {
+        const body = {
+          message,
+          content: b64EncodeUtf8(JSON.stringify(obj, null, 2) + "\n"),
+          branch
+        };
+        if (sha) body.sha = sha;
+        const res = await ghRequest(`/repos/${encodeURIComponent(session.owner)}/${encodeURIComponent(repo)}/contents/${filePath}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        });
+        return res.content && res.content.sha ? res.content.sha : null;
+      }
+
+      async function publishCloudVaultToPages(email, password) {
+        const encrypted = await encryptCloudVault(
+          {
+            owner: session.owner,
+            publicRepo: session.publicRepo,
+            privateRepo: session.privateRepo,
+            token: session.token
+          },
+          email,
+          password
+        );
+        const existing = await getRepoFile(session.publicRepo, CLOUD_VAULT_FILE, "gh-pages");
+        await putRepoFile(
+          session.publicRepo,
+          CLOUD_VAULT_FILE,
+          encrypted,
+          existing.sha,
+          "Update encrypted Admin Portal login vault",
+          "gh-pages"
+        );
+        cloudVaultObj = encrypted;
+        session.email = normEmail(email);
+        return encrypted;
+      }
+
+      async function loadFromGitHub() {
+        const [pub, reg, privRouters] = await Promise.all([
+          getRepoFile(session.publicRepo, "routers.json"),
+          getRepoFile(session.privateRepo, "routers-registry.json"),
+          getRepoFile(session.privateRepo, "routers.json")
+        ]);
+
+        state.publicCfg = pub.json || {
+          version: 1,
+          whatsappNumber: "+8801774581701",
+          serialHashes: [],
+          serials: [],
+          prefixes: [],
+          blockedHashes: [],
+          blockedSerials: []
+        };
+        state.publicSha = pub.sha;
+        state.privateRoutersSha = privRouters.sha;
+
+        state.registry = reg.json || {
+          version: state.publicCfg.version || 1,
+          whatsappNumber: state.publicCfg.whatsappNumber || "+8801774581701",
+          updatedAt: new Date().toISOString(),
+          routers: []
+        };
+        if (!Array.isArray(state.registry.routers)) state.registry.routers = [];
+        state.registrySha = reg.sha;
+
+        renderDashboard();
+      }
+
+      function computeAllHashes() {
+        const allowedSet = new Set(state.publicCfg.serialHashes || []);
+        const blockedSet = new Set(state.publicCfg.blockedHashes || []);
+        const regHashSet = new Set();
+
+        for (const r of state.registry.routers) {
+          if (!r || !r.hash) continue;
+          regHashSet.add(r.hash);
+          if (r.status === "blocked") {
+            allowedSet.delete(r.hash);
+            blockedSet.add(r.hash);
+          } else {
+            blockedSet.delete(r.hash);
+            allowedSet.add(r.hash);
+          }
+        }
+        const orphans = [...allowedSet, ...blockedSet].filter((h) => !regHashSet.has(h));
+        return {
+          serialHashes: [...allowedSet].sort(),
+          blockedHashes: [...blockedSet].sort(),
+          orphans
+        };
+      }
+
+      async function pushChanges(commitMessage) {
+        const { serialHashes, blockedHashes } = computeAllHashes();
+        const nextVer = Math.max(Number(state.publicCfg.version || 0), Number(state.registry.version || 0)) + 1;
+        const wa = ($("inpWa").value || "").trim() || "+8801774581701";
+        const nowIso = new Date().toISOString();
+
+        const nextPublic = {
+          version: nextVer,
+          whatsappNumber: wa,
+          serialHashes,
+          serials: state.publicCfg.serials || [],
+          prefixes: state.publicCfg.prefixes || [],
+          blockedHashes,
+          blockedSerials: state.publicCfg.blockedSerials || []
+        };
+
+        const nextRegistry = {
+          version: nextVer,
+          whatsappNumber: wa,
+          updatedAt: nowIso,
+          routers: state.registry.routers
+        };
+
+        state.publicSha = await putRepoFile(session.publicRepo, "routers.json", nextPublic, state.publicSha, commitMessage);
+        state.registrySha = await putRepoFile(session.privateRepo, "routers-registry.json", nextRegistry, state.registrySha, commitMessage);
+        state.privateRoutersSha = await putRepoFile(session.privateRepo, "routers.json", nextPublic, state.privateRoutersSha, commitMessage);
+
+        state.publicCfg = nextPublic;
+        state.registry = nextRegistry;
+        renderDashboard();
+      }
+
+      function renderDashboard() {
+        const routers = state.registry.routers || [];
+        const allowedCount = routers.filter((r) => r.status !== "blocked").length;
+        const blockedCount = routers.filter((r) => r.status === "blocked").length;
+        const { orphans } = computeAllHashes();
+
+        $("kpiTotal").textContent = String(routers.length);
+        $("kpiAllowed").textContent = String(allowedCount);
+        $("kpiBlocked").textContent = String(blockedCount);
+        $("kpiVersion").textContent = `v${state.publicCfg.version || state.registry.version || 1}`;
+        $("inpWa").value = state.publicCfg.whatsappNumber || state.registry.whatsappNumber || "+8801774581701";
+        $("syncMeta").textContent = `${session.owner}/${session.publicRepo} + ${session.privateRepo}`;
+
+        if (orphans.length > 0) {
+          showBanner("orphanWarn", `Notice: ${orphans.length} hash(es) exist in public routers.json without a plain entry in private registry; they are preserved automatically.`, false);
+        } else {
+          hideBanner("orphanWarn");
+        }
+
+        const q = ($("inpSearch").value || "").trim().toLowerCase();
+        const filtered = routers
+          .slice()
+          .reverse()
+          .filter((r) => {
+            if (state.filter === "allowed" && r.status === "blocked") return false;
+            if (state.filter === "blocked" && r.status !== "blocked") return false;
+            if (!q) return true;
+            return (
+              (r.serial || "").toLowerCase().includes(q) ||
+              (r.note || "").toLowerCase().includes(q) ||
+              (r.hash || "").toLowerCase().includes(q)
+            );
+          });
+
+        $("listCountDesc").textContent = `Showing ${filtered.length} of ${routers.length} routers`;
+
+        const body = $("tblBody");
+        body.innerHTML = "";
+        filtered.forEach((r, idx) => {
+          const tr = document.createElement("tr");
+          const isBlocked = r.status === "blocked";
+
+          const tdIdx = document.createElement("td");
+          tdIdx.className = "muted";
+          tdIdx.textContent = String(idx + 1);
+
+          const tdSerial = document.createElement("td");
+          tdSerial.className = "mono";
+          tdSerial.style.fontWeight = "700";
+          tdSerial.textContent = r.serial || "-";
+
+          const tdStatus = document.createElement("td");
+          const spanTag = document.createElement("span");
+          spanTag.className = "tag " + (isBlocked ? "tag-bad" : "tag-ok");
+          spanTag.textContent = isBlocked ? "Blocked" : "Allowed";
+          tdStatus.appendChild(spanTag);
+
+          const tdNote = document.createElement("td");
+          tdNote.textContent = r.note || "-";
+
+          const tdHash = document.createElement("td");
+          tdHash.className = "mono muted";
+          tdHash.title = r.hash || "";
+          tdHash.textContent = r.hash ? `${r.hash.slice(0, 12)}...${r.hash.slice(-6)}` : "-";
+
+          const tdAct = document.createElement("td");
+          const wrap = document.createElement("div");
+          wrap.className = "row-flex";
+
+          const btnToggle = document.createElement("button");
+          btnToggle.type = "button";
+          btnToggle.className = "btn btn-sm " + (isBlocked ? "btn-teal" : "btn-outline");
+          btnToggle.textContent = isBlocked ? "Unblock" : "Block";
+          btnToggle.onclick = async () => {
+            btnToggle.disabled = true;
+            try {
+              r.status = isBlocked ? "allowed" : "blocked";
+              await pushChanges(`${r.status === "blocked" ? "Block" : "Allow"} router ${r.serial}`);
+            } catch (e) {
+              r.status = isBlocked ? "blocked" : "allowed";
+              showBanner("dashMsg", e.message, false);
+            } finally {
+              btnToggle.disabled = false;
+            }
+          };
+
+          const btnDel = document.createElement("button");
+          btnDel.type = "button";
+          btnDel.className = "btn btn-sm btn-red";
+          btnDel.textContent = "Delete";
+          btnDel.onclick = async () => {
+            if (!confirm(`Permanently delete ${r.serial} from allowlist?`)) return;
+            btnDel.disabled = true;
+            const prev = [...state.registry.routers];
+            const prevPubAllowed = [...(state.publicCfg.serialHashes || [])];
+            const prevPubBlocked = [...(state.publicCfg.blockedHashes || [])];
+            try {
+              state.registry.routers = state.registry.routers.filter((x) => x.hash !== r.hash);
+              state.publicCfg.serialHashes = prevPubAllowed.filter((h) => h !== r.hash);
+              state.publicCfg.blockedHashes = prevPubBlocked.filter((h) => h !== r.hash);
+              await pushChanges(`Remove router ${r.serial}`);
+            } catch (e) {
+              state.registry.routers = prev;
+              state.publicCfg.serialHashes = prevPubAllowed;
+              state.publicCfg.blockedHashes = prevPubBlocked;
+              showBanner("dashMsg", e.message, false);
+            } finally {
+              btnDel.disabled = false;
+            }
+          };
+
+          wrap.appendChild(btnToggle);
+          wrap.appendChild(btnDel);
+          tdAct.appendChild(wrap);
+
+          tr.append(tdIdx, tdSerial, tdStatus, tdNote, tdHash, tdAct);
+          body.appendChild(tr);
+        });
+      }
+
+      async function enterDashboard() {
+        document.title = "M170G Serial Admin";
+        $("viewAuth").classList.add("hidden");
+        $("viewDash").classList.remove("hidden");
+        if (session && session.email) {
+          $("inpChangeEmail").value = session.email;
+        }
+        await loadFromGitHub();
+      }
+
+      function refreshSetupPanel() {
+        const hasLegacy = Boolean(localStorage.getItem(LEGACY_VAULT_KEY));
+        $("wrapMigrateLocal").classList.toggle("hidden", !hasLegacy);
+        $("wrapManualToken").classList.toggle("hidden", hasLegacy);
+      }
+
+      function showAuthMode(mode) {
+        document.title = "M170G Admin Login";
+        $("authLoading").classList.add("hidden");
+        $("viewDash").classList.add("hidden");
+        $("viewAuth").classList.remove("hidden");
+        refreshSetupPanel();
+        if (mode === "login" && cloudVaultObj) {
+          $("boxCloudLogin").classList.remove("hidden");
+          $("boxSetup").classList.add("hidden");
+        } else {
+          $("boxSetup").classList.remove("hidden");
+          $("boxCloudLogin").classList.add("hidden");
+          $("wrapBackCloud").classList.toggle("hidden", !cloudVaultObj);
+        }
+      }
+
+      async function fetchCloudVault() {
+        try {
+          const res = await fetch(`./${CLOUD_VAULT_FILE}?t=${Date.now()}`, { cache: "no-store" });
+          if (!res.ok) return null;
+          const data = await res.json();
+          if (data && data.salt && data.iv && data.ct) return data;
+        } catch (_) {}
+        return null;
+      }
+
+      async function handleCloudLogin(ev) {
+        if (ev) ev.preventDefault();
+        hideBanner("authMsgLogin");
+        const email = normEmail($("inpLoginEmail").value);
+        const pass = $("inpLoginPass").value;
+        if (!email || !email.includes("@")) {
+          return showBanner("authMsgLogin", "Please enter a valid email address.", false);
+        }
+        if (pass.length < 6) {
+          return showBanner("authMsgLogin", "Please enter your password.", false);
+        }
+
+        $("btnLogin").disabled = true;
+        try {
+          if (!cloudVaultObj) {
+            cloudVaultObj = await fetchCloudVault();
+          }
+          if (!cloudVaultObj) {
+            showAuthMode("setup");
+            return showBanner("authMsgSetup", "Cloud login vault is not published yet. Complete setup below.", false);
+          }
+          const decrypted = await decryptCloudVault(cloudVaultObj, email, pass);
+          session = { ...decrypted, email };
+          await enterDashboard();
+          $("inpLoginPass").value = "";
+        } catch (e) {
+          session = null;
+          showBanner("authMsgLogin", e.message && e.status ? e.message : "Invalid email or password.", false);
+        } finally {
+          $("btnLogin").disabled = false;
+        }
+      }
+
+      async function handleSetupConnect() {
+        hideBanner("authMsgSetup");
+        const email = normEmail($("inpSetupEmail").value);
+        const pass = $("inpSetupPass").value;
+        if (!email || !email.includes("@")) {
+          return showBanner("authMsgSetup", "Enter a valid login email.", false);
+        }
+        if (pass.length < 8) {
+          return showBanner("authMsgSetup", "Password must be at least 8 characters.", false);
+        }
+
+        const hasLegacy = Boolean(localStorage.getItem(LEGACY_VAULT_KEY));
+        $("btnConnect").disabled = true;
+        try {
+          if (hasLegacy && $("wrapManualToken").classList.contains("hidden")) {
+            const legacyPin = $("inpMigratePin").value;
+            if (!legacyPin) {
+              $("btnConnect").disabled = false;
+              return showBanner("authMsgSetup", "Enter your current browser password.", false);
+            }
+            const decLegacy = await decryptLegacyVault(JSON.parse(localStorage.getItem(LEGACY_VAULT_KEY)), legacyPin);
+            session = { ...decLegacy, email };
+          } else {
+            const owner = $("inpOwner").value.trim();
+            const publicRepo = $("inpPublicRepo").value.trim();
+            const privateRepo = $("inpPrivateRepo").value.trim();
+            const token = $("inpToken").value.trim();
+            if (!owner || !publicRepo || !privateRepo || !token) {
+              $("btnConnect").disabled = false;
+              return showBanner("authMsgSetup", "Enter your GitHub Access Token.", false);
+            }
+            session = { owner, publicRepo, privateRepo, token, email };
+          }
+
+          await ghRequest("/user");
+          await ghRequest(`/repos/${encodeURIComponent(session.owner)}/${encodeURIComponent(session.publicRepo)}`);
+          await ghRequest(`/repos/${encodeURIComponent(session.owner)}/${encodeURIComponent(session.privateRepo)}`);
+          await publishCloudVaultToPages(email, pass);
+          localStorage.removeItem(LEGACY_VAULT_KEY);
+
+          await enterDashboard();
+          $("inpToken").value = "";
+          $("inpSetupPass").value = "";
+          $("inpMigratePin").value = "";
+        } catch (e) {
+          session = null;
+          showBanner("authMsgSetup", e.message && e.status ? e.message : "Failed to unlock or publish cloud vault. Check password/token.", false);
+        } finally {
+          $("btnConnect").disabled = false;
+        }
+      }
+
+      $("btnShowSetup").onclick = () => showAuthMode("setup");
+      $("btnBackCloud").onclick = () => showAuthMode("login");
+      $("frmLogin").addEventListener("submit", handleCloudLogin);
+      $("btnConnect").onclick = handleSetupConnect;
+      $("inpSetupPass").addEventListener("keydown", (e) => { if (e.key === "Enter") handleSetupConnect(); });
+
+      $("btnSaveCreds").onclick = async () => {
+        hideBanner("credMsg");
+        const email = normEmail($("inpChangeEmail").value);
+        const pass = $("inpChangePass").value;
+        if (!email || !email.includes("@")) {
+          return showBanner("credMsg", "Enter a valid email address.", false);
+        }
+        if (pass.length < 8) {
+          return showBanner("credMsg", "Password must be at least 8 characters.", false);
+        }
+        $("btnSaveCreds").disabled = true;
+        try {
+          await publishCloudVaultToPages(email, pass);
+          $("inpChangePass").value = "";
+          showBanner("credMsg", "Cloud login updated! It may take ~30 seconds for GitHub Pages CDN to refresh.", true);
+        } catch (e) {
+          showBanner("credMsg", e.message, false);
+        } finally {
+          $("btnSaveCreds").disabled = false;
+        }
+      };
+
+      $("btnLock").onclick = () => {
+        session = null;
+        showAuthMode(cloudVaultObj ? "login" : "setup");
+      };
+
+      $("btnRefresh").onclick = async () => {
+        $("btnRefresh").disabled = true;
+        try {
+          await loadFromGitHub();
+          hideBanner("dashMsg");
+        } catch (e) {
+          showBanner("dashMsg", e.message, false);
+        } finally {
+          $("btnRefresh").disabled = false;
+        }
+      };
+
+      $("inpSerials").addEventListener("input", updateParseHint);
+      $("btnPickFile").onclick = () => $("inpFile").click();
+      $("inpFile").onchange = async (ev) => {
+        const f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        const text = await f.text();
+        const prev = $("inpSerials").value.trim();
+        $("inpSerials").value = prev ? `${prev}\n${text}` : text;
+        updateParseHint();
+        ev.target.value = "";
+      };
+
+      $("btnImport").onclick = async () => {
+        hideBanner("dashMsg");
+        const serials = parseSerialInput($("inpSerials").value);
+        if (serials.length === 0) return showBanner("dashMsg", "Enter at least 1 valid router serial.", false);
+        const note = $("inpBatchNote").value.trim();
+
+        $("btnImport").disabled = true;
+        try {
+          await loadFromGitHub();
+          let added = 0;
+          let updated = 0;
+          const nowIso = new Date().toISOString();
+          for (const s of serials) {
+            const h = await sha256Hex(s);
+            const existing = state.registry.routers.find((r) => r.hash === h || r.serial === s);
+            if (existing) {
+              existing.serial = s;
+              existing.status = "allowed";
+              if (note) existing.note = note;
+              updated++;
+            } else {
+              state.registry.routers.push({
+                serial: s,
+                hash: h,
+                status: "allowed",
+                note,
+                addedAt: nowIso
+              });
+              added++;
+            }
+          }
+          await pushChanges(`Import ${serials.length} router serial(s) via Admin Panel`);
+          $("inpSerials").value = "";
+          updateParseHint();
+          showBanner("dashMsg", `Synced to GitHub. Added: ${added}, Updated: ${updated}`, true);
+        } catch (e) {
+          showBanner("dashMsg", e.message, false);
+        } finally {
+          $("btnImport").disabled = false;
+        }
+      };
+
+      $("btnSaveWa").onclick = async () => {
+        $("btnSaveWa").disabled = true;
+        try {
+          await pushChanges("Update WhatsApp support number via Admin Panel");
+          showBanner("dashMsg", "WhatsApp support number updated and pushed.", true);
+        } catch (e) {
+          showBanner("dashMsg", e.message, false);
+        } finally {
+          $("btnSaveWa").disabled = false;
+        }
+      };
+
+      $("inpSearch").addEventListener("input", renderDashboard);
+      $("filterGroup").querySelectorAll("button").forEach((btn) => {
+        btn.onclick = () => {
+          state.filter = btn.getAttribute("data-filter") || "all";
+          $("filterGroup").querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderDashboard();
+        };
+      });
+
+      function downloadFile(name, content, mime) {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+        a.download = name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      }
+
+      $("btnExportJson").onclick = () => {
+        downloadFile("routers-registry-backup.json", JSON.stringify(state.registry, null, 2), "application/json");
+      };
+
+      $("btnExportCsv").onclick = () => {
+        const lines = ["serial,status,note,addedAt,hash"];
+        for (const r of state.registry.routers) {
+          const esc = (v) => `"${String(v || "").replace(/"/g, '""')}"`;
+          lines.push([esc(r.serial), esc(r.status), esc(r.note), esc(r.addedAt), esc(r.hash)].join(","));
+        }
+        downloadFile("routers-registry-backup.csv", lines.join("\n"), "text/csv;charset=utf-8");
+      };
+
+      (async () => {
+        updateParseHint();
+        cloudVaultObj = await fetchCloudVault();
+        showAuthMode(cloudVaultObj ? "login" : "setup");
+      })();
+    })();
+  </script>
+</body>
+</html>
