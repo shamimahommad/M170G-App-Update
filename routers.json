@@ -1,5 +1,5 @@
 {
-  "version": 11,
+  "version": 12,
   "whatsappNumber": "+8801774581701",
   "serialHashes": [
     "203a3f38f7eca2e08657c10e41528ce49347aa61e1328062654da4bcfb0219d1",
@@ -13,7 +13,8 @@
     "b61b4c4c2c9975287ed1ddb17e96d7615eff2acabec8b9425fc539b5b451fe95",
     "c53117e26562205f3f19fc7d8819eb36871e2783a85c5c1a2e5b0479374e7c91",
     "c8141233566262ddca4603cb6e2d543aea8168c8a5d07c69cfd01d39b6df11dd",
-    "c97ff28c48270814324cb65cf0b11e1c8feab3f5371e366b5aa770946244ce0e"
+    "c97ff28c48270814324cb65cf0b11e1c8feab3f5371e366b5aa770946244ce0e",
+    "df741dc0ceccafef506c6dcefd6f7b2d5b1d10eb6266a06648612916da9e4385"
   ],
   "serials": [],
   "prefixes": [],
